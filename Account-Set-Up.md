@@ -1,9 +1,9 @@
-Date: Jan.11.2023
+## Date and Time
+* Jan.11.2023
+* Estimated duration: 30 minutes
+* Actual duration: 1 hour
 ## Objective
 To set up my GitHub repo, course journal, and docker for use in this course.  
-***
-Estimated duration: 30 minutes
-Actual duration: 1 hour
 ## Progress
 ### GitHub
 * issue successfully submitted
