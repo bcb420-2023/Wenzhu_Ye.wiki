@@ -1,4 +1,4 @@
-Welcome to the Wenzhu_Ye wiki!
+Welcome to the Wenzhu_Ye [wiki](https://github.com/bcb420-2023/Wenzhu_Ye/wiki)!
 ## About Me
 * Hi everyone, my name is Wenzhu
 * Fourth-year Bioinformatics Specialist + Computer Minor
