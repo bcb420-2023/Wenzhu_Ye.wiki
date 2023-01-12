@@ -12,3 +12,5 @@ To set up my GitHub repo, course journal, and docker for use in this course.
 ### Docker
 * Download and installed successfully, account create successfully
 * create image and container using command `docker run -e PASSWORD=changeit -v "$(pwd)":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2023`
+## Conclusion
+I successfully set up my account, and start to get more familiar with docker. Looking forward to the rest of the course!
