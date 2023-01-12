@@ -11,5 +11,4 @@ To set up my GitHub repo, course journal, and docker for use in this course.
 * start to write journal entry 1: account journal entry, and add like to main wiki page
 ### Docker
 * Download and installed successfully, account create successfully
-* pull in local terminal docker using command `docker pull risserlin/bcb420-base-image`
-
+* create image and container using command `docker run -e PASSWORD=changeit -v "$(pwd)":/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2023`
