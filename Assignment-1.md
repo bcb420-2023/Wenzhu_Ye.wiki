@@ -1,7 +1,7 @@
 ## Date and Time
 * Feb.1.2023
-* Estimated duration: 6 hours
-* Actual duration: 
+* Estimated duration: 6 Hours
+* Actual duration: 20 Hours
 ## Objective
 Select an expression dataset that is of interest, and clean the data for future analysis.
 ## Progress
