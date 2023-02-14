@@ -69,7 +69,8 @@ The data was provided by Messier TL et al(*Messier et al, 2015*), and target met
 ### Clean the data
 The data is prepared by Illumina HiSeq 1500, and the initial coverage of my data is 20575 genes with 3 replicates per 3 cell line. There are two steps I used to clean the data: filtering out the low-count gene and checking duplicate genes. 
 
-**filtering out the low-count gene**
+#### Filtering out the low-count gene
+
 Since there are 3 replicates per cell line, we need to filter out genes that don't have 3 reads per million in each cell line. 
 
 The code I used:
@@ -83,7 +84,8 @@ rownames(raw_data_hig) <- raw_data_hig[,1]
 
 After eliminating the low-count genes, I filtered out 6729 genes in total.
 
-**checking duplicate genes**
+#### Checking duplicate genes
+
 To prevent the case of one gene appear more than once in my dataset, I check whether there are replicates in my data. 
 
 The code I use:
