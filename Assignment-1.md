@@ -98,12 +98,64 @@ The result shows that there are no duplicates in our sample, thus, no gene is fi
 
 
 ### Map to HUGO symbols
+
+Because our data only have the Ensembl ID, we need to map Ensembl ID to the corresponding HUGO gene symbol. My strategy is to get a table of conversions and join the table with my data. 
+
+Code:
+```
+ensembl <- useMart("ENSEMBL_MART_ENSEMBL")
+
+ensembl = useDataset("hsapiens_gene_ensembl",mart=ensembl)
+id_conversion <- getBM(attributes = c("ensembl_gene_id_version","hgnc_symbol"),
+                         filters = c("ensembl_gene_id_version"),
+                         values = raw_data_hig$Ensembl_ID,
+                         mart = ensembl)
+kable(id_conversion[1:10,], format = "html")
+```
+
+However, I only get about ~10% match. After investigating, I found the major reason is due to the fact that my Ensembl ID contains version numbers, which decreases the number of genes matched. I think if I use only the Ensembl ID without the version number will increase the percent match. Also, since my data published in 2015, the Ensembl ID my data used should not map to the gene symbol using the latest version of conversion. Thus, I went over the paper and find the version version they used, which is Ensembl 77(published on 2014 Oct).
+Combine the above factors, I remap the Emsembl ID to the gene symbol.
+
+Code:
+```
+ensembl <- useMart("ENSEMBL_MART_ENSEMBL", host="https://oct2014.archive.ensembl.org")
+
+ensembl = useDataset("hsapiens_gene_ensembl",mart=ensembl)
+raw_data_hig <- raw_data_hig %>% tidyr::separate(Ensembl_ID, c("id", "version"), "\\.")
+id_conversion <- getBM(attributes = c("ensembl_gene_id","hgnc_symbol"),
+                         filters = c("ensembl_gene_id"),
+                         values = raw_data_hig$id,
+                         mart = ensembl)
+kable(id_conversion[1:10,], format = "html")
+```
+
+With the new code, I get a much better result, which is about ~99% match. The only three genes that did not map successfully are ambiguous, alignment not unique, and no feature, which we will ignore at this phase.
+
 ### Apply Normalization
-sss
-### Interpret, and document
-sss
+In our data, the deregulated genes and the non-deregulated genes do not have similar behaviors, but the total expression is the same. Also, according to the paper, the experimental design and condition are similar and the cell amount is the same for each sample. Thus, with the above assumptions, we will use the normalize method total count normalization.
+
+code:
+```
+filtered_data_matrix <- as.matrix(raw_data_hig_annot[,4:12])
+rownames(filtered_data_matrix) <- raw_data_hig_annot$hgnc_symbol
+d = DGEList(counts=filtered_data_matrix, group=sample_group$cell_line)
+nf <- calcNormFactors(d)
+normalzied_data_annon <- cpm(nf)
+```
+
+I compare the pre-normalization and post-normalization boxplot and density plot. By comparing the pre-normalization and post-normalization data distribution, we can obersve that there are less variance within data. From the box plot, the post-normalization median for each sample are more close to the total median line and the data is less dispersed compare to the pre-normalization. Similar trend is also observed from the density plot. 
+
+MDS plot, BCV plot, and Mean-Variance plot also indicate that the variance is small within each cell line between replicates. 
+
+With the normalized data and conclusion I draw from the plot comparison, I know my data now is ready to be analyzed. 
+
+### Final product
+In the end, after cleaning the raw data, I eliminate a total of 6297 genes. The total coverage I have right now is 14278 genes, which is about ~69% coverage. Moreover, I summarized the details and rational in my report.
+
 ## Conclusion
-I successfully set up my account, and start to get more familiar with docker. Looking forward to the rest of the course!
+I successfully select my dataset, clean the raw data, map Ensembl ID to the corresponding HUGO gene symbol, normalized data, and valid my data's quality with different plots, thus, I am confident in my raw data preparing process and ready to carry out next step analysis on gene differential expression.
 
 ## Reference
 https://www.oncotarget.com/article/6922/text/#bib3
+
+Ruth Isserlin, Course Lectures (2022)
