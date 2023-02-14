@@ -66,11 +66,6 @@ The citeria I used to select the dataset:
 With all the citeria, I choose the dataset [GSE75168](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75168).  
 The data was provided by Messier TL et al(*Messier et al, 2015*), and target methlyation and acethylation of histone H3 lysine 4 correlation wiht breast cancer subtypes. Using a genome-wide ChIP-Seq approach, the data provide raw genomic count data of three human mammary cell lines: normal-like subtype (MCF10A), and two cancer subtypes: luminal(MCF7) and basal-like metastatic (MDA-MB-231). 
 
-
-
-
-
-
 ### Clean the data and map to HUGO symbols
 sss
 ### Apply Normalization
