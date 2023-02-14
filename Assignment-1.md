@@ -8,6 +8,7 @@ Select an expression dataset that is of interest, and clean the data for future 
 ### Select an Expression Data Set
 There are lots of different topics that I am interested in at first, including different cancers: Lung adenocarcinoma(LUAD), Hepatocellular carcinoma(HCC), and breast cancer. So I perform a GEO Query search using all of those terms. Before is the example code I used for breast cancer(Notice similar code is also used for the other two cancers but with different title name)
 
+**Code:**
 ```
 library(GEOmetadb)
 
@@ -73,7 +74,7 @@ The data is prepared by Illumina HiSeq 1500, and the initial coverage of my data
 
 Since there are 3 replicates per cell line, we need to filter out genes that don't have 3 reads per million in each cell line. 
 
-The code I used:
+**Code:**
 ```
 cpms = cpm(raw_data[,2:10])
 rownames(cpms) <- raw_data[,1]
@@ -88,7 +89,7 @@ After eliminating the low-count genes, I filtered out 6729 genes in total.
 
 To prevent the case of one gene appear more than once in my dataset, I check whether there are replicates in my data. 
 
-The code I use:
+**Code:**
 ```
 summarized_gene_counts <- sort(table(raw_data_hig$Ensembl_ID),decreasing = TRUE)
 kable(summarized_gene_counts[which(summarized_gene_counts>1)[1:10]],format = "html")
@@ -101,7 +102,7 @@ The result shows that there are no duplicates in our sample, thus, no gene is fi
 
 Because our data only have the Ensembl ID, we need to map Ensembl ID to the corresponding HUGO gene symbol. My strategy is to get a table of conversions and join the table with my data. 
 
-Code:
+**Code:**
 ```
 ensembl <- useMart("ENSEMBL_MART_ENSEMBL")
 
@@ -116,7 +117,7 @@ kable(id_conversion[1:10,], format = "html")
 However, I only get about ~10% match. After investigating, I found the major reason is due to the fact that my Ensembl ID contains version numbers, which decreases the number of genes matched. I think if I use only the Ensembl ID without the version number will increase the percent match. Also, since my data published in 2015, the Ensembl ID my data used should not map to the gene symbol using the latest version of conversion. Thus, I went over the paper and find the version version they used, which is Ensembl 77(published on 2014 Oct).
 Combine the above factors, I remap the Emsembl ID to the gene symbol.
 
-Code:
+**Code:**
 ```
 ensembl <- useMart("ENSEMBL_MART_ENSEMBL", host="https://oct2014.archive.ensembl.org")
 
@@ -132,9 +133,9 @@ kable(id_conversion[1:10,], format = "html")
 With the new code, I get a much better result, which is about ~99% match. The only three genes that did not map successfully are ambiguous, alignment not unique, and no feature, which we will ignore at this phase.
 
 ### Apply Normalization
-In our data, the deregulated genes and the non-deregulated genes do not have similar behaviors, but the total expression is the same. Also, according to the paper, the experimental design and condition are similar and the cell amount is the same for each sample. Thus, with the above assumptions, we will use the normalize method total count normalization.
+In our data, the deregulated genes and the non-deregulated genes do not have similar behaviors, but the total expression is the same. Also, according to the paper, the experimental design and condition are similar and the cell amount is the same for each sample. Thus, with the above assumptions, we will use the normalize method of total count normalization.
 
-code:
+**Code:**
 ```
 filtered_data_matrix <- as.matrix(raw_data_hig_annot[,4:12])
 rownames(filtered_data_matrix) <- raw_data_hig_annot$hgnc_symbol
@@ -143,17 +144,17 @@ nf <- calcNormFactors(d)
 normalzied_data_annon <- cpm(nf)
 ```
 
-I compare the pre-normalization and post-normalization boxplot and density plot. By comparing the pre-normalization and post-normalization data distribution, we can obersve that there are less variance within data. From the box plot, the post-normalization median for each sample are more close to the total median line and the data is less dispersed compare to the pre-normalization. Similar trend is also observed from the density plot. 
+I compare the pre-normalization and post-normalization boxplots and density plots. By comparing the pre-normalization and post-normalization data distribution, we can observe that there are fewer variances within the data. From the box plot, the post-normalization median for each sample are closer to the total median line and the data is less dispersed compared to the pre-normalization. A similar trend is also observed from the density plot. 
 
 MDS plot, BCV plot, and Mean-Variance plot also indicate that the variance is small within each cell line between replicates. 
 
 With the normalized data and conclusion I draw from the plot comparison, I know my data now is ready to be analyzed. 
 
 ### Final product
-In the end, after cleaning the raw data, I eliminate a total of 6297 genes. The total coverage I have right now is 14278 genes, which is about ~69% coverage. Moreover, I summarized the details and rational in my report.
+In the end, after cleaning the raw data, I eliminate a total of 6297 genes. The total coverage I have right now is 14278 genes, which is about ~69% coverage. Moreover, I summarized the details and rationale in my report.
 
 ## Conclusion
-I successfully select my dataset, clean the raw data, map Ensembl ID to the corresponding HUGO gene symbol, normalized data, and valid my data's quality with different plots, thus, I am confident in my raw data preparing process and ready to carry out next step analysis on gene differential expression.
+I successfully select my dataset, clean the raw data, map Ensembl ID to the corresponding HUGO gene symbol, normalized data, and valid my data's quality with different plots, thus, I am confident in my raw data preparation process and ready to carry out next step analysis on gene differential expression.
 
 ## Reference
 https://www.oncotarget.com/article/6922/text/#bib3
